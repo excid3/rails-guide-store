@@ -1,0 +1,9 @@
+<%= link_to "Back to all users", settings_users_path %>
+
+<h1><%= @user.full_name %></h1>
+<%= tag.p @user.email_address %>
+
+<div>
+  <%= link_to "Edit user", edit_settings_user_path(@user)  %>
+  <%= button_to "Delete user", settings_user_path(@user), data: {turbo_confirm: "Are you sure?"} %>
+</div>
