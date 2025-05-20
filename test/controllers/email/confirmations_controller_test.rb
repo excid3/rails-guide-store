@@ -6,6 +6,7 @@ class Email::ConfirmationsControllerTest < ActionDispatch::IntegrationTest
     previous_email = user.email_address
     user.update(unconfirmed_email: "new@example.org")
     get email_confirmation_path(token: "invalid")
+    assert_equal "Invalid token.", flash[:alert]
     user.reload
     assert_equal previous_email, user.email_address
   end
@@ -14,6 +15,7 @@ class Email::ConfirmationsControllerTest < ActionDispatch::IntegrationTest
     user = users(:one)
     user.update(unconfirmed_email: "new@example.org")
     get email_confirmation_path(token: user.generate_token_for(:email_confirmation))
+    assert_equal "Your email has been confirmed.", flash[:notice]
     user.reload
     assert_equal "new@example.org", user.email_address
     assert_nil user.unconfirmed_email

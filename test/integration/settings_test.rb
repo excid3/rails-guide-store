@@ -5,14 +5,14 @@ class SettingsTest < ActionDispatch::IntegrationTest
     sign_in_as users(:one)
     get settings_profile_path
     assert_dom "h4", "Account Settings"
-    # assert_not_dom "a", "Store Settings"
+    assert_not_dom "a", "Store Settings"
   end
 
   test "admin settings navigation" do
     sign_in_as users(:admin)
     get settings_profile_path
     assert_dom "h4", "Account Settings"
-    # assert_dom "h4", "Store Settings"
+    assert_dom "h4", "Store Settings"
   end
 
   test "regular user cannot access /settings/products" do
