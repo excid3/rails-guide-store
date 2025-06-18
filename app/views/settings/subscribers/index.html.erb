@@ -1,0 +1,7 @@
+<h1>Subscribers</h1>
+<%= form_with url: settings_subscribers_path, method: :get do |form| %>
+  <%= form.collection_select :product_id, Product.all, :id, :name, include_blank: "All Products" %>
+  <%= form.submit "Filter" %>
+<% end %>
+
+<%= render @subscribers %>

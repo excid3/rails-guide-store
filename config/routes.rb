@@ -6,8 +6,13 @@ Rails.application.routes.draw do
 
   resources :products do
     resources :subscribers, only: [ :create ]
+    resource :wishlist, only: [ :create, :destroy ], module: :products
   end
   resource :unsubscribe, only: [ :show ]
+
+  resources :wishlists do
+    resources :wishlist_products, only: [ :update, :destroy ], module: :wishlists
+  end
 
   namespace :settings do
     resource :profile, only: [ :show, :update ]
@@ -17,6 +22,8 @@ Rails.application.routes.draw do
 
     resources :users
     resources :products
+    resources :subscribers
+    resources :wishlists
 
     root to: redirect("/settings/profile")
   end
