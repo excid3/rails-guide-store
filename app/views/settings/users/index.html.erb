@@ -1,0 +1,6 @@
+<h1><%= pluralize @users.count, "user" %></h1>
+<% @users.each do |user| %>
+  <div>
+    <%= link_to user.full_name, settings_user_path(user) %>
+  </div>
+<% end %>
