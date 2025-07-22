@@ -2,12 +2,33 @@ Rails.application.routes.draw do
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
   resource :session
   resources :passwords, param: :token
+  resource :sign_up
+
+  namespace :email do
+    resources :confirmations, param: :token, only: [ :show ]
+  end
 
   resources :products do
     resources :subscribers, only: [ :create ]
   end
   resource :unsubscribe, only: [ :show ]
 
+  namespace :settings do
+    resource :email, only: [ :show, :update ]
+    resource :password, only: [ :show, :update ]
+    resource :profile, only: [ :show, :update ]
+    resource :user, only: [ :show, :destroy ]
+
+    root to: redirect("/settings/profile")
+  end
+
+  # Admins Only
+  namespace :store do
+    resources :products
+    resources :users
+
+    root to: redirect("/store/products")
+  end
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
   # Can be used by load balancers and uptime monitors to verify that the app is live.
